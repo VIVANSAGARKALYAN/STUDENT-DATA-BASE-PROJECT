@@ -18,7 +18,7 @@ student s;//structure variable
 int choice;
 while(1)
 {
-printf("enter your choice:\n");
+printf("ENTER YOUR CHOICE:\n1] ADD STUDENT DETAILS\n2] DELETE STUDENT DETAILS\n3] DISPLAY STUDENT DETAILS\n4] MODIFY STUDENT DETAILS\n5] SORT STUDENT DETAILS\n6] REVERSE THE LIST\n7] DELETE ALL STUDENT DETAILS\n8] SAVE THE FILE\n9] EXIT THE FILE\n");
 scanf("%d",&choice);
 switch(choice)
 {
@@ -31,7 +31,6 @@ case 6:reverse_list();break;
 case 7:delete_all();break;
 case 8:save_file();break;
 case 9:exit_file();break;
-//case 10:class_average();break;
 default:printf("invalid choice\n");break;
 }
 }
@@ -51,16 +50,22 @@ n->next=0;
 n->rollno=c;
 return;
 }
+int max=0;
 student *i=headptr;
-while(i->next!=0)
+student *j=headptr;
+while(i!=0)
 {
+if((i->rollno)>max)
+max=i->rollno;
 i=i->next;
 c++;
 }
+while(j->next!=0)
+j=j->next;
 
-i->next=n;
+j->next=n;
 n->next=0;
-n->rollno=c+1;
+n->rollno=max+1;
 return;
 }
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
